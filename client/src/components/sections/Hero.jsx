@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Code2, Sparkles, Github, Linkedin, Mail, Phone, Download } from 'lucide-react';
+import { ArrowDown, Code2, Sparkles, Download } from 'lucide-react';
 
 export default function Hero() {
     return (
@@ -56,9 +56,6 @@ export default function Hero() {
                     A passionate data engineer crafting robust, scalable data pipelines and analytics solutions.
                     Turning complex data into actionable insights.
                 </motion.p>
-
-                {/* Social links row */}
-               
 
                 {/* CTAs */}
                 <motion.div
