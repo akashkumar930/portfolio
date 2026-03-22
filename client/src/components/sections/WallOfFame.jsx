@@ -61,7 +61,7 @@ function AchievementCard({ achievement, index }) {
 }
 
 export default function WallOfFame() {
-    const { data: achievements, isLoading } = useAchievements();
+    const { data: achievements, isLoading, isError, error } = useAchievements();
 
     // Filter out specific achievements
     const filteredAchievements = achievements?.filter(a =>
@@ -91,6 +91,12 @@ export default function WallOfFame() {
                         {[1, 2, 3, 4].map((i) => (
                             <Skeleton key={i} className="h-32 rounded-xl" />
                         ))}
+                    </div>
+                ) : isError ? (
+                    <div className="rounded-xl border border-red-500/30 bg-red-500/5 p-12 text-center">
+                        <p className="font-mono text-sm text-red-200">
+                            Failed to load achievements: {error?.response?.data?.message || error?.message || 'Unknown error'}
+                        </p>
                     </div>
                 ) : filteredAchievements?.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

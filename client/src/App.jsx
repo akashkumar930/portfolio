@@ -13,7 +13,21 @@ const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: { staleTime: 1000 * 60 * 5, retry: 1 },
+    queries: {
+      staleTime: 1000 * 60 * 5,
+      retry: (failureCount, error) => {
+        const status = error?.response?.status;
+        const isNetworkError = !error?.response;
+        const isTransientServerError = status >= 500 || status === 429;
+
+        if (isNetworkError || isTransientServerError) {
+          return failureCount < 4;
+        }
+
+        return false;
+      },
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 8000),
+    },
   },
 });
 

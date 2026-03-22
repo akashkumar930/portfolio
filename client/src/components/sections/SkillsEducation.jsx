@@ -55,10 +55,10 @@ function formatDate(dateStr) {
 }
 
 export default function SkillsEducation() {
-    const { data: education, isLoading } = useEducation();
+    const { data: education, isLoading, isError, error } = useEducation();
 
     // Filter only education entries
-    const educationEntries = education?.filter(entry => entry.type === 'education');
+    const educationEntries = education?.filter((entry) => (entry.type || '').trim().toLowerCase() === 'education');
 
     return (
         <section id="skills" className="section-padding bg-surface/50">
@@ -130,6 +130,12 @@ export default function SkillsEducation() {
 
                         {isLoading ? (
                             <TimelineSkeleton />
+                        ) : isError ? (
+                            <div className="pl-8 py-8">
+                                <p className="font-mono text-sm text-red-200">
+                                    Failed to load education: {error?.response?.data?.message || error?.message || 'Unknown error'}
+                                </p>
+                            </div>
                         ) : educationEntries?.length > 0 ? (
                             <div className="space-y-8">
                                 {educationEntries.map((entry, i) => (

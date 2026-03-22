@@ -9,10 +9,10 @@ function formatDate(dateStr) {
 }
 
 export default function Experience() {
-    const { data: education, isLoading } = useEducation();
+    const { data: education, isLoading, isError, error } = useEducation();
 
     // Filter only experience entries
-    const experiences = education?.filter(entry => entry.type === 'experience');
+    const experiences = education?.filter((entry) => (entry.type || '').trim().toLowerCase() === 'experience');
 
     return (
         <section id="experience" className="section-padding">
@@ -35,6 +35,12 @@ export default function Experience() {
 
                         {isLoading ? (
                             <TimelineSkeleton />
+                        ) : isError ? (
+                            <div className="pl-8 py-8">
+                                <p className="font-mono text-sm text-red-200">
+                                    Failed to load experience: {error?.response?.data?.message || error?.message || 'Unknown error'}
+                                </p>
+                            </div>
                         ) : experiences?.length > 0 ? (
                             <div className="space-y-8">
                                 {experiences.map((entry, i) => (

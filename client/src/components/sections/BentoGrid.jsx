@@ -114,7 +114,7 @@ function ProjectCard({ project, index }) {
 }
 
 export default function BentoGrid() {
-    const { data: projects, isLoading } = useProjects();
+    const { data: projects, isLoading, isError, error } = useProjects();
 
     return (
         <section id="projects" className="section-padding">
@@ -140,6 +140,12 @@ export default function BentoGrid() {
                         {[1, 2, 3, 4].map((i) => (
                             <ProjectCardSkeleton key={i} />
                         ))}
+                    </div>
+                ) : isError ? (
+                    <div className="rounded-xl border border-red-500/30 bg-red-500/5 p-12 text-center">
+                        <p className="font-mono text-sm text-red-200">
+                            Failed to load projects: {error?.response?.data?.message || error?.message || 'Unknown error'}
+                        </p>
                     </div>
                 ) : projects?.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
