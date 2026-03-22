@@ -1,7 +1,22 @@
 import axios from 'axios';
 
+function resolveApiBaseUrl() {
+    const raw = import.meta.env.VITE_API_URL?.trim();
+    if (!raw) {
+        if (import.meta.env.PROD) {
+            console.warn(
+                '[API] Missing VITE_API_URL in production. Falling back to relative /api. Set VITE_API_URL in your frontend deployment environment variables.'
+            );
+        }
+        return '/api';
+    }
+
+    const normalized = raw.replace(/\/+$/, '');
+    return normalized.endsWith('/api') ? normalized : `${normalized}/api`;
+}
+
 const API = axios.create({
-    baseURL: '/api',
+    baseURL: resolveApiBaseUrl(),
     headers: { 'Content-Type': 'application/json' },
 });
 
